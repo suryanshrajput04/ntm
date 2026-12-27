@@ -4,11 +4,19 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - "package.json"
+      - "service.js"
+      - "service/**"
+      - "web/**"
       - "ntmr/node_modules/@obitosouls/tizenbrew-netmirror/**"
       - ".github/workflows/netmirror-checks.yml"
   push:
     branches: [language-preferences-hindi-english-punjabi]
     paths:
+      - "package.json"
+      - "service.js"
+      - "service/**"
+      - "web/**"
       - "ntmr/node_modules/@obitosouls/tizenbrew-netmirror/**"
       - ".github/workflows/netmirror-checks.yml"
 
@@ -22,6 +30,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Run package syntax checks
+      - name: Check standalone GitHub test package
+        run: npm test
+      - name: Check original nested package copy
         working-directory: ntmr/node_modules/@obitosouls/tizenbrew-netmirror
         run: npm test
