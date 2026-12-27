@@ -11,7 +11,7 @@ This repository branch contains a standalone TizenBrew test module at its root. 
 
    `suryanshrajput04/ntm@language-preferences-hindi-english-punjabi`
 
-5. Return to the module list and launch **NetMirror TV - Hindi Test**.
+5. Return to the module list and launch **NetMirror Hindi**.
 
 Do not remove the existing NPM NetMirror module. The test build has a different module identifier and is intended to appear alongside it.
 
@@ -22,7 +22,7 @@ Do not remove the existing NPM NetMirror module. The test build has a different 
 - Open the audio-track selector and verify the available tracks.
 - Confirm the original NetMirror module still opens independently.
 
-If the test build causes a problem, remove only **NetMirror TV - Hindi Test** from Module Manager. Leave the original NPM module installed.
+If the test build causes a problem, remove only **NetMirror Hindi** from Module Manager. Leave the original NPM module installed.
 
 ## Limitation
 
