@@ -3,7 +3,7 @@
   "version": "1.5.6-hindi-test.1",
   "description": "Separate test build of NetMirror with Hindi, English, and Punjabi audio preferences",
   "packageType": "app",
-  "appName": "NetMirror TV - Hindi Test",
+  "appName": "NetMirror Hindi",
   "appPath": "web/index.html",
   "serviceFile": "service.js",
   "icon": "web/icon.png",
