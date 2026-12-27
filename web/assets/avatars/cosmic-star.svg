@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="cs-bg" cx="50%" cy="38%" r="74%">
+      <stop offset="0%" stop-color="#1E88E5"/>
+      <stop offset="56%" stop-color="#0D2C6E"/>
+      <stop offset="100%" stop-color="#060E28"/>
+    </radialGradient>
+    <linearGradient id="cs-star" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#cs-bg)"/>
+  <!-- Orbit Arc -->
+  <ellipse cx="120" cy="126" rx="84" ry="30" fill="none" stroke="#64D8FF" stroke-width="4" stroke-dasharray="160 32" transform="rotate(-20 120 126)" opacity="0.78"/>
+  <!-- Sparkles -->
+  <circle cx="56" cy="70" r="3" fill="#B3ECFF"/>
+  <circle cx="186" cy="82" r="2.5" fill="#FFFFFF"/>
+  <circle cx="66" cy="176" r="2.2" fill="#FFE082"/>
+  <circle cx="176" cy="174" r="3" fill="#80D8FF"/>
+  <!-- Center Star Emblem -->
+  <path d="M120 46 L139 94 L190 98 L151 131 L163 182 L120 155 L77 182 L89 131 L50 98 L101 94 Z" fill="url(#cs-star)" stroke="#FFF8E1" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="120" cy="118" r="14" fill="#FFFFFF" opacity="0.45"/>
+</svg>

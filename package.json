@@ -1,0 +1,50 @@
+{
+  "name": "netmirror-hindi-test",
+  "version": "1.5.6-hindi-test.1",
+  "description": "Separate test build of NetMirror with Hindi, English, and Punjabi audio preferences",
+  "packageType": "app",
+  "appName": "NetMirror Hindi",
+  "appPath": "web/index.html",
+  "serviceFile": "service.js",
+  "icon": "web/icon.png",
+  "evaluateScriptOnDocumentStart": false,
+  "keys": [
+    "MediaPlay",
+    "MediaPause",
+    "MediaPlayPause",
+    "MediaRewind",
+    "MediaFastForward",
+    "MediaStop",
+    "ColorF0Red",
+    "ColorF1Green",
+    "ColorF2Yellow",
+    "ColorF3Blue"
+  ],
+  "main": "service.js",
+  "scripts": {
+    "start": "node service.js",
+    "test": "node --check service.js && node --check service/index.js && node --check web/js/boot.js && node --check web/js/api.js && node --check web/js/app.js",
+    "prepublishOnly": "npm test"
+  },
+  "files": [
+    "package.json",
+    "README.md",
+    "LICENSE",
+    "service.js",
+    "service",
+    "web"
+  ],
+  "keywords": [
+    "tizenbrew",
+    "tizenbrew-module",
+    "tizen",
+    "samsung-tv",
+    "smart-tv",
+    "netmirror"
+  ],
+  "author": "obitosouls <tamildeviltd@gmail.com>",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
+}

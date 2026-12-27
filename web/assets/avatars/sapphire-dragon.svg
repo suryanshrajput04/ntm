@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="sd-bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#3B4BFF"/>
+      <stop offset="56%" stop-color="#1A155E"/>
+      <stop offset="100%" stop-color="#090724"/>
+    </radialGradient>
+    <linearGradient id="sd-scale" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#53C8FF"/>
+      <stop offset="55%" stop-color="#1B6BE6"/>
+      <stop offset="100%" stop-color="#0E3480"/>
+    </linearGradient>
+    <linearGradient id="sd-horn" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="100%" stop-color="#BBD7FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#sd-bg)"/>
+  <!-- Stardust Sparks -->
+  <circle cx="52" cy="64" r="2.6" fill="#99EAFF"/>
+  <circle cx="188" cy="70" r="2.2" fill="#FFFFFF"/>
+  <circle cx="184" cy="168" r="2.4" fill="#A5B4FC"/>
+  <circle cx="56" cy="160" r="2" fill="#67E8F9"/>
+  <!-- Neck / Chest Belly -->
+  <path d="M74 240 C78 190 96 174 120 174 C144 174 162 190 166 240 Z" fill="#1345A8"/>
+  <path d="M98 182 L142 182 L138 240 L102 240 Z" fill="#88D9FF"/>
+  <!-- Horns -->
+  <path d="M84 90 C68 58 58 46 56 38 C76 46 92 64 100 84 Z" fill="url(#sd-horn)"/>
+  <path d="M156 90 C172 58 182 46 184 38 C164 46 148 64 140 84 Z" fill="url(#sd-horn)"/>
+  <!-- Ear Fins -->
+  <path d="M68 112 L42 100 L58 134 Z" fill="#1E74F2"/>
+  <path d="M172 112 L198 100 L182 134 Z" fill="#1E74F2"/>
+  <!-- Dragon Head -->
+  <path d="M68 122 C68 82 172 82 172 122 C172 158 148 176 120 176 C92 176 68 158 68 122 Z" fill="url(#sd-scale)"/>
+  <!-- Brow Crest -->
+  <path d="M92 94 Q120 82 148 94" fill="none" stroke="#99E9FF" stroke-width="4" stroke-linecap="round"/>
+  <!-- Golden Dragon Eyes -->
+  <ellipse cx="97" cy="124" rx="11" ry="13" fill="#FFF8D6"/>
+  <ellipse cx="98" cy="124" rx="8" ry="11" fill="#FFB703"/>
+  <ellipse cx="98" cy="125" rx="3.2" ry="7.5" fill="#180D00"/>
+  <circle cx="94" cy="119" r="3.2" fill="#FFFFFF"/>
+  <ellipse cx="143" cy="124" rx="11" ry="13" fill="#FFF8D6"/>
+  <ellipse cx="142" cy="124" rx="8" ry="11" fill="#FFB703"/>
+  <ellipse cx="142" cy="125" rx="3.2" ry="7.5" fill="#180D00"/>
+  <circle cx="138" cy="119" r="3.2" fill="#FFFFFF"/>
+  <!-- Snout & Cheek Fang Smile -->
+  <path d="M104 146 Q120 156 136 146" fill="none" stroke="#0B2252" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="107,148 112,148 110,154" fill="#FFFFFF"/>
+  <polygon points="128,148 133,148 130,154" fill="#FFFFFF"/>
+</svg>
