@@ -2435,11 +2435,10 @@ var __values = (this && this.__values) || function(o) {
                 if (!it || !it.id)
                     return;
                 self.hydrateItemFromCache(it);
-                if (hasExplicitNonTamilTrack(it)) {
-                    it._fromTamilSearch = false;
-                    it._isTamil = false;
-                    return;
-                }
+                // These results come from the Tamil-origin discovery search. A Hindi,
+                // English, or Punjabi dub does not change the title's origin: exclude
+                // the complete title and every language variant on all OTT providers.
+                it._southOrigin = true;
                 it._fromTamilSearch = true;
                 it._isTamil = true;
                 tamilById[String(it.id)] = it;
