@@ -2584,7 +2584,9 @@ var __values = (this && this.__values) || function(o) {
                 if (dl === 'ta' || dl === 'te' || dl === 'ml' || dl === 'kn')
                     return true;
                 var langs = getLangStrings(it);
-                if (!it._fromTamilSearch && langs.length && !hasEnglishAudioTrack(it)) {
+                // The first catalogue language is treated as the title's source language.
+                // Do not let the presence of a Hindi/English dub whitelist a South-origin title.
+                if (!it._fromTamilSearch && langs.length) {
                     var firstL = Lang.norm(langs[0]);
                     if (firstL === 'ta' || firstL === 'te' || firstL === 'ml' || firstL === 'kn')
                         return true;
