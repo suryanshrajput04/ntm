@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://imgcdn.kim" crossorigin>
+<link rel="dns-prefetch" href="https://imgcdn.kim">
+<title>NetMirror TV</title>
+<!-- All code is in external files; Tizen's default CSP blocks inline code. -->
+<script src="js/boot.js"></script>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+
+<!-- ============================ HOME ============================ -->
+<section id="home" class="layer screen">
+  <div id="home-hero">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="hero-info">
+      <div class="hero-title" id="hero-title"></div>
+      <div class="meta" id="hero-meta"></div>
+      <div class="desc" id="hero-desc"></div>
+      <div class="hero-hint" id="hero-hint">Press <strong>OK</strong> on any title to open Preview</div>
+    </div>
+  </div>
+  <div id="rows-viewport" data-raily="36">
+    <div id="rows"></div>
+  </div>
+  <header class="home-header" data-hbound>
+    <div class="logo" id="logo" aria-label="NetMirror TV"></div>
+    <nav class="nav-pill-bar" aria-label="Main navigation">
+      <div class="nav-link focusable" id="nav-home" role="button" tabindex="0" data-default-focus>Home</div>
+      <div class="nav-link focusable" id="nav-movies" role="button" tabindex="0">Movies</div>
+      <div class="nav-link focusable" id="nav-series" role="button" tabindex="0">TV Series</div>
+      <div class="nav-link focusable" id="nav-search" role="button" tabindex="0" aria-label="Search"></div>
+    </nav>
+    <div class="header-right">
+      <span class="device-pill hidden" id="hdr-device"></span>
+      <div class="btn small focusable" id="hdr-ott" role="button" tabindex="0" aria-label="Select Provider">Provider</div>
+      <div class="profile-chip focusable" id="hdr-profile" role="button" tabindex="0" aria-label="Switch Profile"><div class="avatar" id="hdr-avatar"></div><span id="hdr-name"></span></div>
+      <div class="icon-btn focusable" id="hdr-settings" role="button" tabindex="0" aria-label="Settings"></div>
+    </div>
+  </header>
+</section>
+
+<!-- ============================ OTP ============================ -->
+<section id="otp" class="layer screen">
+  <div class="otp-wrap">
+    <div class="otp-head">
+      <div class="logo otp-logo" id="otp-logo"></div>
+      <div class="otp-head-copy">
+        <div class="otp-h">Verification Required</div>
+        <div class="otp-desc">Enter your 6-digit OTP or scan the QR code on the right.</div>
+      </div>
+    </div>
+    <div class="otp-grid">
+      <div class="otp-left">
+        <input id="otp-input" class="text-in focusable" type="text" maxlength="6"
+               placeholder="000000" autocomplete="off" inputmode="numeric"
+               pattern="[0-9]*" data-default-focus>
+        <div id="otp-osk"></div>
+        <div class="otp-actions">
+          <div class="btn primary focusable" id="otp-quick">Instant Login (111111)</div>
+          <div class="btn primary focusable" id="otp-verify">Verify</div>
+          <div class="btn focusable" id="otp-retry">Retry</div>
+        </div>
+        <div class="otp-status" id="otp-status" aria-live="polite"></div>
+      </div>
+      <div class="otp-right">
+        <div class="otp-pub" id="otp-pub"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SEARCH ============================ -->
+<section id="search" class="layer screen">
+  <div class="search-top"><div class="logo" id="search-logo"></div><div class="search-h">Search</div></div>
+  <div class="search-left">
+    <input id="search-input" class="text-in focusable" type="text" maxlength="60" placeholder="Titles, genres…" autocomplete="off" aria-label="Search titles and genres">
+    <div id="search-osk"></div>
+  </div>
+  <div id="search-scroll" class="vscroll" data-scroll-y="40" data-scroll-mode="nearest">
+    <div class="search-chips" id="search-chips" data-group></div>
+    <div class="results-title" id="search-title"></div>
+    <div class="results" id="search-results" data-group></div>
+  </div>
+</section>
+
+<!-- ============================ DETAIL ============================ -->
+<section id="detail" class="layer screen">
+  <div class="detail-bg" id="detail-bg"></div>
+  <div class="detail-info">
+    <div class="detail-title" id="detail-title"></div>
+    <div class="meta" id="detail-meta"></div>
+    <div class="desc" id="detail-desc"></div>
+    <div class="detail-actions">
+      <div class="btn primary focusable" id="detail-play" role="button" tabindex="0" data-default-focus></div>
+      <div class="btn focusable" id="detail-watchlist" role="button" tabindex="0"></div>
+      <div class="btn focusable" id="detail-lang" role="button" tabindex="0"></div>
+      <div class="btn focusable hidden" id="detail-remove-cw" role="button" tabindex="0"></div>
+    </div>
+    <div class="detail-hint" id="detail-hint"></div>
+  </div>
+  <div class="detail-more">
+    <div class="detail-more-head">
+      <div class="row-title" id="detail-more-title">More Like This</div>
+      <div class="btn small focusable hidden" id="detail-season" role="button" tabindex="0"></div>
+    </div>
+    <div class="row-track" id="detail-more" data-scroll-x="100" data-group data-hbound></div>
+  </div>
+</section>
+
+<!-- ============================ PLAYER ============================ -->
+<section id="player" class="layer screen">
+  <video id="video" playsinline></video>
+  <div id="subs"></div>
+  <div id="pause-ov">
+    <div class="pause-icon" id="pause-icon"></div>
+    <div id="pause-title"></div>
+    <div class="pause-hint">Press OK to resume</div>
+  </div>
+  <div id="seek-ind" class="right"><div id="seek-ind-icon"></div><div id="seek-ind-text"></div></div>
+  <div id="pl-spin" class="spinner"></div>
+  <div id="osd">
+    <div class="osd-top">
+      <div class="ctrl focusable" id="pl-back" role="button" tabindex="0" aria-label="Back"></div>
+      <div class="osd-titles"><div id="osd-title"></div><div id="osd-sub"></div></div>
+    </div>
+    <div class="osd-bottom">
+      <div class="seek-row">
+        <div id="seekbar" class="focusable" role="slider" tabindex="0" aria-label="Playback position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="seek-track"><div class="seek-buf" id="seek-buf"></div><div class="seek-fill" id="seek-fill"></div><div class="seek-thumb" id="seek-thumb"></div></div>
+          <div class="seek-preview" id="seek-preview"></div>
+        </div>
+        <div id="pl-time">0:00 / 0:00</div>
+      </div>
+      <div class="ctrl-row">
+        <div class="ctrl focusable" id="pl-play" role="button" tabindex="0" aria-label="Play or pause" data-default-focus></div>
+        <div class="ctrl focusable" id="pl-rew" role="button" tabindex="0" aria-label="Rewind"></div>
+        <div class="ctrl focusable" id="pl-fwd" role="button" tabindex="0" aria-label="Fast forward"></div>
+        <div class="ctrl focusable" id="pl-cc" role="button" tabindex="0" aria-label="Subtitles and audio"></div>
+        <div id="pl-status" aria-live="polite"></div>
+        <div class="ctrl focusable" id="pl-settings" role="button" tabindex="0" aria-label="Player settings"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PLAYER SETTINGS MENU ======================= -->
+<section id="player-menu" class="layer" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+  <div class="panel-box">
+    <div class="panel-title" id="pm-title"></div>
+    <div class="vscroll menu-scroll" id="pm-scroll" data-scroll-y="20" data-scroll-mode="nearest"><div id="pm-list"></div></div>
+  </div>
+</section>
+
+<!-- ======================= SUBTITLE STYLE DRAWER ======================= -->
+<section id="sub-drawer" class="layer" role="dialog" aria-modal="true" aria-label="Subtitle Style">
+  <div class="panel-box">
+    <div class="panel-title">Subtitle Style</div>
+    <div class="sub-preview" id="sd-preview"></div>
+    <div id="sd-list"></div>
+  </div>
+</section>
+
+<!-- ======================= OTT SELECTOR MODAL ======================= -->
+<section id="season-modal" class="layer modal" role="dialog" aria-modal="true" aria-label="Select Season">
+  <div class="modal-box season-box">
+    <div class="modal-title">Select Season</div>
+    <div class="vscroll" id="season-scroll" data-scroll-y="30" data-scroll-mode="nearest"><div id="season-list" data-group></div></div>
+  </div>
+</section>
+
+<section id="ott-modal" class="layer modal" role="dialog" aria-modal="true" aria-label="Select Provider">
+  <div class="modal-box ott-box">
+    <div class="modal-title">Select Provider</div>
+    <div class="vscroll" id="ott-scroll" data-scroll-y="30" data-scroll-mode="nearest"><div id="ott-list" data-group></div></div>
+  </div>
+</section>
+
+
+<section id="proxy-modal" class="layer modal" role="dialog" aria-modal="true" aria-label="Proxy and Network Configuration">
+  <div class="modal-box proxy-box">
+    <div class="modal-title">Proxy &amp; Network Configuration</div>
+    <div class="proxy-desc">NetMirror uses a local TizenBrew or LAN proxy service to bypass TV WebKit CORS and header restrictions.</div>
+    <div class="proxy-body">
+      <div class="proxy-left">
+        <div id="proxy-osk"></div>
+      </div>
+      <div class="proxy-right">
+        <div id="proxy-status-card" class="proxy-status-card">
+          <div id="proxy-status-title" class="proxy-status-title">Status: Checking…</div>
+          <div id="proxy-status-detail" class="proxy-status-detail"></div>
+        </div>
+        <div class="proxy-input-wrap">
+          <div class="proxy-input-label">Custom Proxy IP / Host (e.g. http://192.168.1.50:8787):</div>
+          <input id="proxy-input" class="text-in focusable" type="text" placeholder="http://127.0.0.1:8787" autocomplete="off" aria-label="Custom Proxy URL">
+        </div>
+        <div class="proxy-actions">
+          <div class="btn primary focusable" id="proxy-save-btn">Save &amp; Connect</div>
+          <div class="btn focusable" id="proxy-autodetect-btn">Auto-Detect</div>
+          <div class="btn focusable" id="proxy-default-btn">Localhost (8787)</div>
+          <div class="btn focusable" id="proxy-direct-btn">Direct (No Proxy)</div>
+          <div class="btn focusable" id="proxy-close-btn">Close</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= GLOBAL SETTINGS ======================= -->
+<section id="settings" class="layer modal" role="dialog" aria-modal="true" aria-label="Settings">
+  <div class="modal-box settings-box">
+    <div class="modal-title">Settings<span id="set-profile"></span></div>
+    <div class="vscroll" id="set-scroll" data-scroll-y="30" data-scroll-mode="nearest"><div id="set-list"></div></div>
+  </div>
+</section>
+
+<!-- ============================ PROFILES ============================ -->
+<section id="profiles" class="layer">
+  <div class="prof-wrap">
+    <div class="prof-h" id="prof-h"></div>
+    <div class="prof-tiles" id="prof-tiles" data-group></div>
+    <div class="btn outline focusable" id="prof-manage"></div>
+  </div>
+</section>
+
+<section id="profile-edit" class="layer modal" role="dialog" aria-modal="true" aria-labelledby="pe-title">
+  <div class="modal-box pe-box">
+    <div class="modal-title" id="pe-title"></div>
+    <div class="pe-body">
+      <div class="pe-left"><div class="prof-av" id="pe-avatar"></div></div>
+      <div class="pe-right">
+        <input id="pe-name" class="text-in focusable" type="text" maxlength="16" placeholder="Profile name" autocomplete="off" aria-label="Profile name">
+        <div class="pe-field-label">Choose Avatar</div>
+        <div class="pe-avatars" id="pe-avatars" data-group></div>
+        <div id="pe-osk"></div>
+        <div class="pe-actions" id="pe-actions"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="confirm" class="layer modal" role="alertdialog" aria-modal="true" aria-describedby="confirm-msg">
+  <div class="modal-box confirm-box">
+    <div class="confirm-msg" id="confirm-msg"></div>
+    <div class="confirm-actions">
+      <div class="btn primary focusable" id="confirm-yes"></div>
+      <div class="btn focusable" id="confirm-no">Cancel</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ON-SCREEN DEBUG DRAWER ======================= -->
+<div id="debug-drawer" class="debug-drawer hidden" role="dialog" aria-label="NetMirror TV Diagnostics">
+  <div class="debug-header">
+    <div class="debug-title">NETMIRROR TV DIAGNOSTICS</div>
+    <div class="debug-actions">
+      <div class="btn small focusable" id="dbg-copy">Copy Debug</div>
+      <div class="btn small focusable" id="dbg-proxy-btn">Proxy Config</div>
+      <div class="btn small focusable" id="dbg-toggle">Toggle Details</div>
+      <div class="btn small focusable" id="dbg-reload">Reload</div>
+      <div class="btn small focusable" id="dbg-close">Close</div>
+    </div>
+  </div>
+  <div class="debug-summary">
+    <span class="dbg-pill" id="dbg-api">API: Unresolved</span>
+    <span class="dbg-pill" id="dbg-ott">OTT: None</span>
+    <span class="dbg-pill" id="dbg-token">TOKEN: Missing</span>
+    <span class="dbg-pill" id="dbg-proxy">PROXY: Checking…</span>
+    <span class="dbg-pill" id="dbg-device">DEVICE: Detecting…</span>
+  </div>
+  <div class="debug-body" id="dbg-body">
+    <pre id="dbg-logs">Waiting for network requests…</pre>
+  </div>
+</div>
+
+<div id="dbg-copy-modal" class="dbg-copy-modal hidden" role="dialog" aria-modal="true" aria-label="Diagnostics Export">
+  <div class="dbg-copy-box">
+    <div class="dbg-copy-title">Diagnostics Export</div>
+    <div class="dbg-copy-hint" id="dbg-copy-hint">Copied to clipboard. You can also view/copy on PC/phone at: http://127.0.0.1:8787/proxy/debug</div>
+    <textarea id="dbg-copy-textarea" class="dbg-copy-area focusable" readonly></textarea>
+    <div class="dbg-copy-actions">
+      <div class="btn primary focusable" id="dbg-copy-close">Close</div>
+    </div>
+  </div>
+</div>
+
+<div id="loading">
+  <div class="load-card">
+    <div class="load-brand" id="loading-brand"></div>
+    <div class="spinner" id="loading-spin"></div>
+    <div id="loading-text">Loading…</div>
+    <div class="load-bar"><div class="load-bar-fill"></div></div>
+  </div>
+</div>
+<section id="app-intro" class="app-intro" aria-hidden="true">
+  <div class="app-intro-glow"></div>
+  <div class="app-intro-logo-wrap">
+    <img class="app-intro-icon" src="assets/brand-mark.png" alt="NetMirror TV">
+  </div>
+</section>
+<div id="toast" role="status" aria-live="polite"></div>
+
+</div>
+
+<script src="js/hls.min.js"></script>
+<!-- NetMirror backend/API module — domain resolution, auth, all endpoints -->
+<script src="js/api.js"></script>
+<!-- js/app.js is the ES5 build of src/app.js (see BUILD.md). -->
+<script src="js/app.js"></script>
+</body>
+</html>

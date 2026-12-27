@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="cb-bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#0DB38E"/>
+      <stop offset="58%" stop-color="#064A42"/>
+      <stop offset="100%" stop-color="#031A1A"/>
+    </radialGradient>
+    <linearGradient id="cb-metal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F2F6FC"/>
+      <stop offset="60%" stop-color="#BDCBE0"/>
+      <stop offset="100%" stop-color="#6F829E"/>
+    </linearGradient>
+    <linearGradient id="cb-body" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E5A225"/>
+      <stop offset="50%" stop-color="#FFC847"/>
+      <stop offset="100%" stop-color="#D48414"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#cb-bg)"/>
+  <circle cx="120" cy="114" r="82" fill="#47FFD4" opacity="0.1"/>
+  <!-- Robot Torso -->
+  <rect x="74" y="168" width="92" height="74" rx="22" fill="url(#cb-body)"/>
+  <rect x="86" y="180" width="68" height="22" rx="8" fill="#1F2937"/>
+  <circle cx="102" cy="191" r="4.5" fill="#46D369"/>
+  <circle cx="116" cy="191" r="4.5" fill="#00E5FF"/>
+  <!-- Neck Stem -->
+  <rect x="108" y="146" width="24" height="26" rx="6" fill="#63738D"/>
+  <!-- Top Antenna -->
+  <line x1="120" y1="68" x2="120" y2="50" stroke="#CBD5E1" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="120" cy="46" r="6" fill="#47FFD4"/>
+  <!-- Binocular Eyes Housing -->
+  <rect x="52" y="78" width="62" height="58" rx="26" fill="url(#cb-metal)" stroke="#273449" stroke-width="4" transform="rotate(-6 83 107)"/>
+  <rect x="126" y="78" width="62" height="58" rx="26" fill="url(#cb-metal)" stroke="#273449" stroke-width="4" transform="rotate(6 157 107)"/>
+  <!-- Dark Optical Lenses -->
+  <circle cx="84" cy="108" r="20" fill="#0B1324" stroke="#475569" stroke-width="3"/>
+  <circle cx="84" cy="108" r="13" fill="#0EA5E9"/>
+  <circle cx="84" cy="108" r="7" fill="#071936"/>
+  <circle cx="78" cy="102" r="4.2" fill="#FFFFFF"/>
+  <circle cx="156" cy="108" r="20" fill="#0B1324" stroke="#475569" stroke-width="3"/>
+  <circle cx="156" cy="108" r="13" fill="#0EA5E9"/>
+  <circle cx="156" cy="108" r="7" fill="#071936"/>
+  <circle cx="150" cy="102" r="4.2" fill="#FFFFFF"/>
+  <!-- Bridge -->
+  <rect x="108" y="96" width="24" height="20" rx="6" fill="#3B4961"/>
+</svg>

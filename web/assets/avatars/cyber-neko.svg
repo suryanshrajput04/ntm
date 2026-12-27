@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="cn-bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#6A2CC8"/>
+      <stop offset="55%" stop-color="#331466"/>
+      <stop offset="100%" stop-color="#140929"/>
+    </radialGradient>
+    <linearGradient id="cn-fur" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#272D45"/>
+      <stop offset="100%" stop-color="#111524"/>
+    </linearGradient>
+    <linearGradient id="cn-hood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00D4FF"/>
+      <stop offset="100%" stop-color="#0066AA"/>
+    </linearGradient>
+    <radialGradient id="cn-eye" cx="45%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FFF08A"/>
+      <stop offset="65%" stop-color="#FFB800"/>
+      <stop offset="100%" stop-color="#D97200"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#cn-bg)"/>
+  <circle cx="120" cy="112" r="88" fill="#00E5FF" opacity="0.12"/>
+  <!-- Shoulders / Jacket -->
+  <path d="M56 240 C58 192 84 176 120 176 C156 176 182 192 184 240 Z" fill="#182038"/>
+  <path d="M88 180 L120 206 L152 180" fill="none" stroke="#00D4FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Headband -->
+  <path d="M50 124 C50 64 190 64 190 124" fill="none" stroke="#1E2640" stroke-width="14" stroke-linecap="round"/>
+  <path d="M54 120 C54 68 186 68 186 120" fill="none" stroke="#00D4FF" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+  <!-- Ears -->
+  <path d="M62 110 L54 44 L102 82 Z" fill="url(#cn-fur)"/>
+  <path d="M67 98 L62 56 L92 84 Z" fill="#2A4C7C"/>
+  <path d="M178 110 L186 44 L138 82 Z" fill="url(#cn-fur)"/>
+  <path d="M173 98 L178 56 L148 84 Z" fill="#2A4C7C"/>
+  <!-- Face -->
+  <ellipse cx="120" cy="126" rx="56" ry="50" fill="url(#cn-fur)"/>
+  <!-- Cheek Fur Tufts -->
+  <path d="M62 126 L52 138 L66 142 Z" fill="#181E33"/>
+  <path d="M178 126 L188 138 L174 142 Z" fill="#181E33"/>
+  <!-- Muzzle Highlight -->
+  <ellipse cx="120" cy="144" rx="22" ry="15" fill="#E9F2FF"/>
+  <!-- Headphone Earcups -->
+  <rect x="44" y="102" width="22" height="46" rx="11" fill="#1A2236" stroke="url(#cn-hood)" stroke-width="3"/>
+  <rect x="49" y="112" width="6" height="26" rx="3" fill="#00F0FF"/>
+  <rect x="174" y="102" width="22" height="46" rx="11" fill="#1A2236" stroke="url(#cn-hood)" stroke-width="3"/>
+  <rect x="185" y="112" width="6" height="26" rx="3" fill="#00F0FF"/>
+  <!-- Anime Eyes -->
+  <ellipse cx="97" cy="120" rx="12" ry="14" fill="#FFFFFF"/>
+  <ellipse cx="98" cy="121" rx="9" ry="12" fill="url(#cn-eye)"/>
+  <ellipse cx="98" cy="122" rx="4" ry="8" fill="#161008"/>
+  <circle cx="94" cy="115" r="3.4" fill="#FFFFFF"/>
+  <ellipse cx="143" cy="120" rx="12" ry="14" fill="#FFFFFF"/>
+  <ellipse cx="142" cy="121" rx="9" ry="12" fill="url(#cn-eye)"/>
+  <ellipse cx="142" cy="122" rx="4" ry="8" fill="#161008"/>
+  <circle cx="138" cy="115" r="3.4" fill="#FFFFFF"/>
+  <!-- Eyelashes / Brow accents -->
+  <path d="M83 111 C91 103 105 104 111 112" fill="none" stroke="#00E5FF" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M157 111 C149 103 135 104 129 112" fill="none" stroke="#00E5FF" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Nose + Smirk -->
+  <polygon points="116,136 124,136 120,141" fill="#FF6B9D"/>
+  <path d="M111 146 Q116 151 120 144 Q124 151 130 145" fill="none" stroke="#182038" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Forehead Cyber Mark -->
+  <path d="M114 96 L120 105 L126 96" fill="none" stroke="#00F0FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
