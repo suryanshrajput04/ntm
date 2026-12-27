@@ -2570,23 +2570,24 @@ var __values = (this && this.__values) || function(o) {
             function isSouthernRowOrLang(it) {
                 if (!it)
                     return false;
-                if (it._southOrigin)
+                // Exclude South Indian-origin titles from every provider shelf, regardless of dub availability.
+                if (it._southOrigin || it._isTamil || it._fromTamilSearch)
                     return true;
                 var cat = String(it._origCategory || it.category || '');
-                if (/south\s*indian|tollywood|malayalam|kannada|telugu|dubbed\s*in\s*telugu/i.test(cat))
+                if (/south\s*indian|tollywood|kollywood|mollywood|malayalam|kannada|telugu|tamil|dubbed\s*in\s*(?:telugu|tamil|malayalam|kannada)/i.test(cat))
                     return true;
                 if (it.id && knownRegionById[String(it.id)] === 'south')
                     return true;
                 var ti = parseTitleLangVariant(it._rawTitle || it.title || '');
-                if (ti.langCode === 'te' || ti.langCode === 'ml' || ti.langCode === 'kn')
+                if (ti.langCode === 'ta' || ti.langCode === 'te' || ti.langCode === 'ml' || ti.langCode === 'kn')
                     return true;
                 var dl = Lang.norm(it.d_lang || '');
-                if (dl === 'te' || dl === 'ml' || dl === 'kn')
+                if (dl === 'ta' || dl === 'te' || dl === 'ml' || dl === 'kn')
                     return true;
                 var langs = getLangStrings(it);
                 if (!it._fromTamilSearch && langs.length && !hasEnglishAudioTrack(it)) {
                     var firstL = Lang.norm(langs[0]);
-                    if (firstL === 'te' || firstL === 'ml' || firstL === 'kn')
+                    if (firstL === 'ta' || firstL === 'te' || firstL === 'ml' || firstL === 'kn')
                         return true;
                 }
                 return false;
@@ -2805,6 +2806,8 @@ var __values = (this && this.__values) || function(o) {
                 pool.push(item);
             }
             unifiedPool.forEach(function (it) {
+                if (isSouthernRowOrLang(it))
+                    return;
                 if (!matchesMode(it))
                     return;
                 var mKey = it.type === 'series' ? 'series' : 'movie';
@@ -2836,6 +2839,9 @@ var __values = (this && this.__values) || function(o) {
                             mergeIntoPool(fullEngAll, it);
                     }
                 }
+            });
+            filteredMain = filteredMain.filter(function (it) {
+                return !isSouthernRowOrLang(it);
             });
             filteredMain.forEach(function (it) {
                 var cat = it._origCategory || it.category || 'Featured';
